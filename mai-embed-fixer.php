@@ -17,7 +17,7 @@ declare(strict_types=1);
 namespace Mai\EmbedFixer;
 
 use WP_HTML_Tag_Processor;
-use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
+use YahnisElsts\PluginUpdateChecker\v6\PucFactory;
 
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) exit;
