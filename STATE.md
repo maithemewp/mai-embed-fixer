@@ -1,23 +1,23 @@
 # State
-Updated: 2026-10-04 by Claude
+Updated: 2026-12-09 by Claude (Opus 5.5)
 
 ## Now
-0.3.0 committed on `develop`, not pushed or tagged. Fixes Instagram embeds that use account-name links (`instagram.com/{user}/p/{id}/`), which Instagram's embed.js can't load. Also adds x.com support and modernizes the code (strict types, enum, match). A second commit fixes what the review found: regex failures return the post untouched, the shortcode reads its own url, only single-post links convert, and each embed keeps a visible link.
+0.3.1 is the latest release (tag `0.3.1`, 2026-12-09): the plugin updater moved to version 6.0, plus the fleet pass (exclusion lists, PHPStan level 5 with an empty baseline, `config.platform.php` pinned to `Requires PHP` 8.1). The 72 sites that run Mai Performance Media update themselves from the tag; no push. Smoke-tested on a local copy before release: a post with account-name, reels and plain Instagram links plus an `[embed]` shortcode rendered byte-identical to 0.3.0, and all four Instagram embeds loaded in headless Chrome with no JS errors.
 
 ## Next
-- Push and tag 0.3.0 once Mike approves.
-- Update verilymag.com, then tell Mary Rose (Help Scout #785724) the draft can be published.
+- Confirm the site from the original Instagram support ticket has updated to 0.3.0, then tell the client the draft can be published. The site and ticket are in this file's git history before 2026-12-08.
 - Decide whether to raise `Requires PHP` from 8.1 to 8.2. Web PHP per site is set in nginx and wasn't checked.
 
 ## Blocked / waiting on
-Mike's go-ahead to push and tag.
+Nothing.
 
 ## Verify
-- Local copy: `~/Herd/verilymag`. Post 48172 has 7 Instagram embeds, 5 with account-name links.
-- Render it with `wp eval` and check every `data-instgrm-permalink` is `/p/{id}/`.
-- Load the rendered HTML with embed.js in headless Chrome. Every iframe should be taller than 2px.
+- `zsh ~/Plugins/.agents/audit.sh mai-embed-fixer` prints only the plugin name.
+- `composer install && composer stan` reports no errors (do it in a throwaway copy, or rerun `composer install --no-dev && composer dump-autoload --no-dev` after).
+- On a local copy with a post full of Instagram embeds, some with account-name links, render it with `wp eval` and check every `data-instgrm-permalink` is `/p/{id}/`. Load the rendered HTML with embed.js in headless Chrome. Every iframe should be taller than 2px.
 
 ## Gotchas
+- Public repo: never name a client site, person or ticket here or in a commit.
 - The [embed] shortcode's url is in its content or `src` attribute. Never read it from the output, where the first link can be a hashtag.
 - Core's embed block stores `providerNameSlug`, never `provider`. Match on the url host instead.
 - `wp ... --skip-themes` on Mai sites fatals in mai-performance-images (`mai_get_breakpoints()`). That's the flag, not a bug.
