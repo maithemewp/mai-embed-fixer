@@ -2,10 +2,15 @@
 
 All notable changes to **Mai Embed Fixer** are recorded here. Reverse-chronological.
 
+## 0.3.1 (2026-12-09)
+
+### Changed
+- **Updated the plugin updater to version 6.0.**
+
 ## 0.3.0 (2026-10-04)
 
 ### Fixed
-- **Instagram embeds with the account name in the link now show.** Instagram's share button gives links like `instagram.com/{user}/p/{id}/`, and its embed script can't load that shape, so readers saw an empty frame. The plugin rewrites them to `instagram.com/p/{id}/`. `/reels/{id}/` becomes `/reel/{id}/`, and anything after the id, like `?img_index=3`, is dropped. Found on Verily.
+- **Instagram embeds with the account name in the link now show.** Instagram's share button gives links like `instagram.com/{user}/p/{id}/`, and its embed script can't load that shape, so readers saw an empty frame. The plugin rewrites them to `instagram.com/p/{id}/`. `/reels/{id}/` becomes `/reel/{id}/`, and anything after the id, like `?img_index=3`, is dropped.
 - **Other `[embed]` shortcodes are no longer blanked.** 0.2.x returned an empty string for every `[embed]` that wasn't Instagram or Twitter, so YouTube and other embeds in classic content disappeared.
 - **The `[embed]` shortcode embeds the right tweet.** It took its url from the first link in the output, which is a hashtag or mention when Twitter's oEmbed works. It now reads the url from the shortcode, as core does.
 

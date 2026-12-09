@@ -1,13 +1,10 @@
 # State
-Updated: 2026-12-08 by Claude (Opus 5.5)
+Updated: 2026-12-09 by Claude (Opus 5.5)
 
 ## Now
-0.3.0 is the latest release (2026-10-04). It fixes Instagram embeds with account-name links (`instagram.com/{user}/p/{id}/`), adds x.com, converts only single-post links, and keeps a visible link in each embed. Since 2026-11-18 it runs on every site that runs Mai Performance Media, which delays the script the fixer adds until each embed nears the screen. Three dev or staging copies still run 0.2.1 or 0.2.2.
-
-`develop` is ahead of 0.3.0 and unreleased: PUC 6.0, deployable-guard 1.2.0, CHANGES.md, and the fleet "current and consistent" pass (the fleet exclusion list in `.distignore` and `.gitattributes`, PHPStan at level 5 with an empty day-one baseline, `config.platform.php` pinned to `Requires PHP` 8.1).
+0.3.1 is the latest release (tag `0.3.1`, 2026-12-09): the plugin updater moved to version 6.0, plus the fleet pass (exclusion lists, PHPStan level 5 with an empty baseline, `config.platform.php` pinned to `Requires PHP` 8.1). The 72 sites that run Mai Performance Media update themselves from the tag; no push. Smoke-tested on a local copy before release: a post with account-name, reels and plain Instagram links plus an `[embed]` shortcode rendered byte-identical to 0.3.0, and all four Instagram embeds loaded in headless Chrome with no JS errors.
 
 ## Next
-- Release `develop` (fleet plan Group B, housekeeping), when Mike approves it. Non-paid: tag only, no GitHub Release.
 - Confirm the site from the original Instagram support ticket has updated to 0.3.0, then tell the client the draft can be published. The site and ticket are in this file's git history before 2026-12-08.
 - Decide whether to raise `Requires PHP` from 8.1 to 8.2. Web PHP per site is set in nginx and wasn't checked.
 
