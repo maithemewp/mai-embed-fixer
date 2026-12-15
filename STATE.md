@@ -12,7 +12,6 @@ Updated: 2026-12-09 by Claude (Opus 5.5)
 Nothing.
 
 ## Verify
-- `zsh ~/Plugins/.agents/audit.sh mai-embed-fixer` prints only the plugin name.
 - `composer install && composer stan` reports no errors (do it in a throwaway copy, or rerun `composer install --no-dev && composer dump-autoload --no-dev` after).
 - On a local copy with a post full of Instagram embeds, some with account-name links, render it with `wp eval` and check every `data-instgrm-permalink` is `/p/{id}/`. Load the rendered HTML with embed.js in headless Chrome. Every iframe should be taller than 2px.
 
