@@ -4,7 +4,7 @@
  * Plugin Name:       Mai Embed Fixer
  * Plugin URI:        https://bizbudding.com/
  * Description:       Attempts to fix twitter/x and instagram embeds that aren't working in WordPress.
- * Version:           0.3.1
+ * Version:           0.3.2
  * Requires at least: 6.2
  * Tested up to:      7.2
  * Requires PHP:      8.1

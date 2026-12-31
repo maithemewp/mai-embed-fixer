@@ -2,7 +2,7 @@
 
 All notable changes to **Mai Embed Fixer** are recorded here. Reverse-chronological.
 
-## 0.3.2 (TBD)
+## 0.3.2 (2026-12-30)
 
 ### Fixed
 - **On PHP older than 8.1 the plugin now turns itself off with a notice in the Dashboard, instead of taking the whole site down.**
